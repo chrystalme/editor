@@ -83,6 +83,14 @@ const cssConfig = {
 export default defineConfig({
   base: '/umo-editor',
   plugins: [
+    // Vue({
+    //   template: {
+    //     compilerOptions: {
+    //       // Required for web components
+    //       isCustomElement: (tag) => tag.includes('-'),
+    //     },
+    //   },
+    // }),
     tsConfigPaths(),
     ReactivityTransform(),
     ...Object.values(vuePlugins),

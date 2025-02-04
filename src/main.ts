@@ -9,3 +9,4 @@ const options = {}
 app.use(useUmoEditor, options as unknown as UmoEditorOptions)
 
 app.mount('#app')
+

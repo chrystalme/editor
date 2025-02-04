@@ -21,7 +21,7 @@ import type {
 // 默认配置
 const defaultOptions: UmoEditorOptions = {
   editorKey: 'default',
-  locale: 'zh-CN',
+  locale: 'en-US',
   theme: 'light',
   height: '100%',
   dicts: {
@@ -417,7 +417,7 @@ const defaultOptions: UmoEditorOptions = {
     },
   },
   assistant: {
-    enabled: false,
+    enabled: true,
     maxlength: 100,
     commands: [
       {
@@ -451,7 +451,7 @@ const defaultOptions: UmoEditorOptions = {
           zh_CN: '翻译成英文',
           ru_RU: 'Перевести на китайский',
         },
-        autoSend: false,
+        autoSend: true,
       },
     ],
   },
@@ -1143,6 +1143,7 @@ const ojbectSchema = new ObjectSchema({
   onSave: {
     merge: 'replace',
     validate(value: AsyncFunction) {
+      console.log("Saving...");
       if (!isAsyncFunction(value)) {
         throw new Error('Key "onSave" must be a async function.')
       }

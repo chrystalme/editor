@@ -1,6 +1,6 @@
 const locales = {
-  'zh-CN': 'zh',
   'en-US': 'en',
+  'zh-CN': 'zh',
   'ru-RU': 'ru',
 }
 

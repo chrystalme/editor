@@ -45,3 +45,6 @@ pnpm-lock.yaml
 # Other
 .DS_Store
 Thumbs.db
+
+# Tiptap Pro Auth Token
+.npmrc

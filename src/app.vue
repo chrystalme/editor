@@ -46,9 +46,6 @@ const options = $ref({
     //   'audio/*',
     // ],
   },
-  assistant: {
-    enabled: true,
-  },
   user: {
     userId: 'umoeditor',
     nickName: 'Umo Editor',
