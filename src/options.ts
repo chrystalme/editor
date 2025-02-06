@@ -481,10 +481,31 @@ const defaultOptions: UmoEditorOptions = {
     zh_CN: {},
     ru_RU: {},
   },
-  async onSave() {
-    return await new Promise((_, reject) => {
-      reject(new Error('Key "onSave": Please set the save method'))
-    })
+  // async onSave() {
+  //   return await new Promise((_, reject) => {
+  //     reject(new Error('Key "onSave": Please set the save method'))
+  //   })
+  // },
+  async onSave(content: { text: string }, page: any, document: any) {
+    try {
+      // Create a save object with content, page settings, and metadata
+      const saveData = {
+        content,
+        page,
+        document,
+        lastSaved: new Date().toISOString(),
+      }
+
+      // Use await to maintain async behavior
+      await Promise.resolve(
+        localStorage.setItem('umo-editor-content', JSON.stringify(saveData)),
+      )
+
+      return true
+    } catch (error) {
+      console.error('Failed to save to localStorage:', error)
+      return false
+    }
   },
   async onFileUpload(file: File) {
     return await new Promise((_, reject) => {
@@ -534,7 +555,7 @@ const isLocale = (value: unknown) => {
   return false
 }
 
-const ojbectSchema = new ObjectSchema({
+const ojbectSchema = new ObjectSchema({ // Selling of object seems off. When changed, the app seems not to display
   editorKey: {
     merge: 'replace',
     validate: 'string!',
@@ -1190,4 +1211,4 @@ const ojbectSchema = new ObjectSchema({
   },
 })
 
-export { defaultOptions, ojbectSchema, propsOptions }
+export { defaultOptions, ojbectSchema, propsOptions } // being exported is the wrongly spelt object

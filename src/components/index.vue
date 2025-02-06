@@ -477,7 +477,7 @@ const setDocument = (params: DocumentOptions) => {
     if (!isString(params.title)) {
       throw new Error('"params.title" must be a string.')
     }
-    const title = params.title !== '' ? params.title : t('document.untitled')
+    const title = params.title !== '' ? params.title : 'document.untitled'
     $document.value.title = title
     options.value.document.title = title
   }
@@ -646,28 +646,82 @@ const destroy = () => {
 }
 
 // Content Saving Methods
+// const saveContent = async (showMessage = true) => {
+//   if ($toolbar.value.mode === 'source' || options.value.document?.readOnly) {
+//     return
+//   }
+//   try {
+//     const message = await useMessage('loading', {
+//       content: 'save.saving',
+//       placement: 'bottom',
+//       closeBtn: true,
+//       offset: [0, -20],
+//     })
+//     const success = await options.value?.onSave?.(
+//       {
+//         html: editor.value?.getHTML(),
+//         json: editor.value?.getJSON(),
+//         text: editor.value?.getText(), // changed from getHTML to getText
+//       },
+//       page.value,
+//       $document.value,
+//     )
+//     if (!success) {
+//       message.closeAll()
+//       useMessage('error', {
+//         content: t('save.failed'),
+//         placement: 'bottom',
+//         offset: [0, -20],
+//       })
+//       return
+//     }
+//     emits('saved')
+//     if (showMessage) {
+//       message.closeAll()
+//       useMessage('success', {
+//         content: t('save.success'),
+//         placement: 'bottom',
+//         offset: [0, -20],
+//       })
+//     }
+//     const time = useTimestamp({ offset: 0 })
+//     savedAt.value = time.value
+//   } catch (e) {
+//     useMessage('error', {
+//       content: t('save.error'),
+//       placement: 'bottom',
+//       offset: [0, -20],
+//     })
+//     console.error((e as Error).message)
+//   }
+// }
+// ... existing code ...
 const saveContent = async (showMessage = true) => {
   if ($toolbar.value.mode === 'source' || options.value.document?.readOnly) {
     return
   }
   try {
+    // Create a message instance without loading state
     const message = await useMessage('loading', {
       content: t('save.saving'),
       placement: 'bottom',
       closeBtn: true,
       offset: [0, -20],
+      duration: 0,
     })
+
     const success = await options.value?.onSave?.(
       {
         html: editor.value?.getHTML(),
         json: editor.value?.getJSON(),
-        text: editor.value?.getHTML(),
+        text: editor.value?.getText(),
       },
       page.value,
       $document.value,
     )
+    message.close()
+
     if (!success) {
-      message.closeAll()
       useMessage('error', {
         content: t('save.failed'),
         placement: 'bottom',
@@ -675,15 +729,16 @@ const saveContent = async (showMessage = true) => {
       })
       return
     }
+
     emits('saved')
     if (showMessage) {
-      message.closeAll()
       useMessage('success', {
         content: t('save.success'),
         placement: 'bottom',
         offset: [0, -20],
       })
     }
+
     const time = useTimestamp({ offset: 0 })
     savedAt.value = time.value
   } catch (e) {
