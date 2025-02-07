@@ -534,7 +534,7 @@ const isLocale = (value: unknown) => {
   return false
 }
 
-const ojbectSchema = new ObjectSchema({
+const objectSchema = new ObjectSchema({
   // Selling of object seems off. When changed, the app seems not to display
   editorKey: {
     merge: 'replace',
@@ -1191,4 +1191,4 @@ const ojbectSchema = new ObjectSchema({
   },
 })
 
-export { defaultOptions, ojbectSchema, propsOptions } // being exported is the wrongly spelt object
+export { defaultOptions, objectSchema, propsOptions } // being exported is the wrongly spelt object
