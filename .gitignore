@@ -48,3 +48,6 @@ Thumbs.db
 
 # Tiptap Pro Auth Token
 .npmrc
+
+# .vscode settings
+.vscode/

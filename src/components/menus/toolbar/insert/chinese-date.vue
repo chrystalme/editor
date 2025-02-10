@@ -52,6 +52,8 @@ const options = [
   { content: formDate('YYYY年M月D日') },
   { content: formDate('YYYY-M-D') },
   { content: formDate('YYYY/M/D') },
+  { content: formDate('MMM DD, YYYY.') }, // date format - Jan 01, 2025.
+  { content: formDate('dddd MMMM DD, YYYY.') }, // date format - Friday January 01, 2025.
   { content: formDate('YYYY.M.D') },
   { content: formDate('YYYY年M月') },
   { content: formDate('YYYY年M月D日 dddd'), divider: true },
