@@ -1,3 +1,5 @@
+import { loader } from '@guolao/vue-monaco-editor'
+
 import type { UmoEditorOptions } from '@/types'
 
 import App from './app.vue'
@@ -8,5 +10,11 @@ const options = {}
 
 app.use(useUmoEditor, options as unknown as UmoEditorOptions)
 
-app.mount('#app')
+// Configure Monaco loader
+loader.config({
+  paths: {
+    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.43.0/min/vs',
+  },
+})
 
+app.mount('#app')

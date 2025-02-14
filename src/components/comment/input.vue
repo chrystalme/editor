@@ -19,7 +19,7 @@
               :disabled="comment === ''"
               @click="submitComment"
             >
-              回复
+              Submit <!-- {{ t('dialog.submit') }} //回复 -->
             </t-button>
             <t-button
               theme="default"
@@ -27,7 +27,7 @@
               variant="text"
               @click="closeComment"
             >
-              取消
+             close <!-- {{ t('dialog.cancel') }} //取消 -->
             </t-button>
           </div>
         </div>

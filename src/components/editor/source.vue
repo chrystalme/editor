@@ -16,9 +16,8 @@
     </monaco-editor>
   </div>
 </template>
-
 <script setup lang="ts">
-import { type Editor, loader, MonacoEditor } from '@vue-monaco/editor'
+import { type Editor as MonacoEditor, loader } from '@guolao/vue-monaco-editor'
 
 const { options, editor } = useStore()
 const { locale } = useI18n()
@@ -50,7 +49,7 @@ const config = {
 }
 const code = $ref($document.value.content)
 
-const editorMount = (editor: Editor.ICodeEditor) => {
+const editorMount = (editor: typeof MonacoEditor) => {
   if (editor) {
     void editor.getAction('editor.action.formatDocument')?.run()
     editor.getModel()?.updateOptions({ tabSize: 2 })

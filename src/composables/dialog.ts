@@ -3,25 +3,25 @@ import { DialogPlugin, MessagePlugin } from 'tdesign-vue-next'
 const { container } = useStore()
 
 export const useAlert = (
-  parmas: Omit<DialogOptions, 'attach' | 'placement' | 'cancelBtn'>,
+  params: Omit<DialogOptions, 'attach' | 'placement' | 'cancelBtn'>,
 ) => {
   return DialogPlugin.alert({
     attach: container,
     placement: 'center',
-    ...parmas,
+    ...params,
   })
 }
-export const useConfirm = (parmas: DialogOptions) => {
+export const useConfirm = (params: DialogOptions) => {
   return DialogPlugin.confirm({
     attach: container,
     placement: 'center',
     preventScrollThrough: false,
     cancelBtn: t('dialog.cancel'),
-    ...parmas,
+    ...params,
   })
 }
-export const useMessage = (type: string, parmas: string | MessageOptions) => {
-  const options = typeof parmas === 'string' ? { content: parmas } : parmas
+export const useMessage = (type: string, params: string | MessageOptions) => {
+  const options = typeof params === 'string' ? { content: params } : params
   return (
     MessagePlugin[type as keyof typeof MessagePlugin] as
       | CallableFunction

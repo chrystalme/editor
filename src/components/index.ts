@@ -1,5 +1,6 @@
 import 'virtual:svg-icons-register'
 
+import { useStore } from '@/composables/store'
 import type { UmoEditorOptions } from '@/types'
 
 import UmoEditor from './index.vue'
@@ -17,8 +18,24 @@ const useUmoEditor = {
   },
 }
 
+// Add a direct initialization function for non-Vue usage
+const initUmoEditor = (element: HTMLElement, options: UmoEditorOptions) => {
+  const { setOptions } = useStore()
+  setOptions(options)
+
+  const app = createApp(UmoEditor, options)
+  app.mount(element)
+
+  return {
+    destroy: () => {
+      app.unmount()
+    },
+  }
+}
+
 export {
   UmoEditor as default,
+  initUmoEditor,
   UmoDialog,
   UmoEditor,
   UmoMenuButton,

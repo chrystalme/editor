@@ -1,9 +1,10 @@
 // import { createPinia } from 'pinia';
 import { isString } from '@tool-belt/type-predicates'
-import { defineCustomElement } from 'vue'
+import { createApp, defineCustomElement } from 'vue'
 import { createI18n } from 'vue-i18n'
 
 import App from '@/app.vue'
+import { useUmoEditor } from '@/components'
 import { i18n } from '@/i18n'
 
 interface UmoEditorProps {
@@ -12,6 +13,11 @@ interface UmoEditorProps {
   readOnly?: boolean
   placeholder?: string
   theme?: 'light' | 'dark'
+}
+const umoDocCreate = (options: UmoEditorProps) => {
+  const app = createApp(App)
+  app.use(useUmoEditor, options)
+  return app
 }
 
 const UmoEditor = defineCustomElement({
@@ -45,6 +51,7 @@ const UmoEditor = defineCustomElement({
   setup(
     props: UmoEditorProps,
     { emit }: { emit: (event: string, ...args: any[]) => void },
+    { expose }: { expose: (instance: any) => void },
   ) {
     const editorContent = ref(props.content)
     const editorReady = ref(false)
@@ -90,6 +97,9 @@ const UmoEditor = defineCustomElement({
     const handleError = (error: Error) => {
       emit('error', error)
     }
+
+    const app = umoDocCreate(props)
+    expose({ app })
 
     return h(App, {
       props: {

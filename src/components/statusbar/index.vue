@@ -51,7 +51,7 @@
         </t-button>
       </tooltip>
       <div class="bar-split"></div>
-      <tooltip :content="t('poweredBy')">
+      <!-- <tooltip :content="t('poweredBy')">
         <t-button
           class="umo-status-bar-button"
           variant="text"
@@ -61,8 +61,8 @@
         >
           <icon name="home-page" />
         </t-button>
-      </tooltip>
-      <tooltip :content="t('feedback')">
+      </tooltip> -->
+      <!-- <tooltip :content="t('feedback')">
         <t-button
           class="umo-status-bar-button"
           variant="text"
@@ -72,7 +72,7 @@
         >
           <icon name="message" />
         </t-button>
-      </tooltip>
+      </tooltip> -->
       <div class="umo-status-bar-split"></div>
       <t-popup
         v-if="editor"

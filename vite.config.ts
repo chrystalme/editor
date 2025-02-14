@@ -1,5 +1,6 @@
 import Vue from '@vitejs/plugin-vue'
 import ReactivityTransform from '@vue-macros/reactivity-transform/vite'
+import { resolve } from 'path'
 import type { RollupWarning } from 'rollup'
 import AutoImport from 'unplugin-auto-import/vite'
 import { TDesignResolver } from 'unplugin-vue-components/resolvers'
@@ -8,9 +9,6 @@ import VueMacros from 'unplugin-vue-macros/vite'
 import { defineConfig } from 'vite'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import tsConfigPaths from 'vite-tsconfig-paths'
-
-import pkg from './package.json'
-import copyright from './src/utils/copyright'
 
 // Plugin configurations
 const vuePlugins = {
@@ -41,29 +39,23 @@ const vuePlugins = {
 // Build configuration
 const buildConfig = {
   lib: {
-    entry: `${process.cwd()}/src/components/index.ts`,
-    name: pkg.name,
-    fileName: 'umo-editor',
+    entry: resolve(__dirname, 'src/components/index.ts'),
+    name: 'UmoEditor',
+    fileName: (format: any) => `umo-editor.${format}.js`,
   },
   outDir: 'dist',
   copyPublicDir: false,
   minify: 'esbuild' as const,
   cssMinify: true,
   rollupOptions: {
-    output: [
-      {
-        banner: copyright,
-        intro: `import './style.css'`,
-        format: 'es' as const,
+    external: ['vue', '@vue-monaco/editor', 'monaco-editor'],
+    output: {
+      globals: {
+        vue: 'Vue',
+        '@vue-monaco/editor': 'VueMonaco',
+        'monaco-editor': 'monaco',
       },
-    ],
-    external: [
-      'vue',
-      ...Object.keys(pkg.dependencies ?? {}),
-      /^@vueuse\/.*/,
-      /^@tiptap\/.*/,
-      /^nzh\/.*/,
-    ],
+    },
     onwarn(warning: RollupWarning, warn: (warning: RollupWarning) => void) {
       if (warning.code === 'UNUSED_EXTERNAL_IMPORT') return
       warn(warning)
@@ -87,7 +79,8 @@ export default defineConfig({
     //   template: {
     //     compilerOptions: {
     //       // Required for web components
-    //       isCustomElement: (tag) => tag.includes('-'),
+    //       // Exclude TDesign components (they start with 't-')
+    //       isCustomElement: (tag) => tag.startsWith('t-') ? false : tag.includes('-') && !tag.startsWith('umo-')
     //     },
     //   },
     // }),
@@ -102,4 +95,38 @@ export default defineConfig({
       '@': `${process.cwd()}/src`,
     },
   },
+  optimizeDeps: {
+    include: ['@guolao/vue-monaco-editor', 'monaco-editor'],
+  },
 })
+
+//Test Vite Config
+
+// import vue from '@vitejs/plugin-vue'
+// import path from 'path'
+// import { defineConfig } from 'vite'
+
+// export default defineConfig({
+//   plugins: [vue()],
+//   resolve: {
+//     alias: {
+//       '@': path.resolve(__dirname, './src'),
+//     },
+//   },
+//   build: {
+//     lib: {
+//       entry: 'src/extensions/web-component/web-component.ts',
+//       name: 'UmoEditor',
+//       fileName: (format) => `umo-editor.${format}.js`,
+//       formats: ['es', 'umd'],
+//     },
+//     rollupOptions: {
+//       external: ['vue'],
+//       output: {
+//         globals: {
+//           vue: 'Vue',
+//         },
+//       },
+//     },
+//   },
+// })
