@@ -100,33 +100,3 @@ export default defineConfig({
   },
 })
 
-//Test Vite Config
-
-// import vue from '@vitejs/plugin-vue'
-// import path from 'path'
-// import { defineConfig } from 'vite'
-
-// export default defineConfig({
-//   plugins: [vue()],
-//   resolve: {
-//     alias: {
-//       '@': path.resolve(__dirname, './src'),
-//     },
-//   },
-//   build: {
-//     lib: {
-//       entry: 'src/extensions/web-component/web-component.ts',
-//       name: 'UmoEditor',
-//       fileName: (format) => `umo-editor.${format}.js`,
-//       formats: ['es', 'umd'],
-//     },
-//     rollupOptions: {
-//       external: ['vue'],
-//       output: {
-//         globals: {
-//           vue: 'Vue',
-//         },
-//       },
-//     },
-//   },
-// })
