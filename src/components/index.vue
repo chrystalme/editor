@@ -128,6 +128,11 @@ onBeforeMount(() => setOptions(props))
 onMounted(() => {
   setTheme(options.value.theme)
   consoleCopyright()
+  // Restore savedAt timestamp from localStorage
+  const savedTimestamp = localStorage.getItem('document:savedAt')
+  if (savedTimestamp) {
+    savedAt.value = parseInt(savedTimestamp)
+  }
 })
 onBeforeUnmount(() => {
   clearAutoSaveInterval()
@@ -572,26 +577,49 @@ const getLocale = () => locale.value
 const getI18n = () => i18n
 
 // Export Methods
+// const getImage = async (format: 'blob' | 'jpeg' | 'png' = 'blob') => {
+//   const { zoomLevel } = page.value
+//   try {
+//     page.value.zoomLevel = 100
+//     const node = document.querySelector(
+//       `${container} .umo-page-content`,
+//     ) as HTMLElement
+//     if (format === 'blob') {
+//       return await toBlob(node)
+//     }
+//     if (format === 'jpeg') {
+//       return await toJpeg(node)
+//     }
+//     if (format === 'png') {
+//       return await toPng(node)
+//     }
+//   } catch {
+//     throw new Error(t('export.image.error.message'))
+//   } finally {
+//     page.value.zoomLevel = zoomLevel
+//   }
+// }
+//  Edited by @Chrystalme on 2025-02-17. Circular type reference error
 const getImage = async (format: 'blob' | 'jpeg' | 'png' = 'blob') => {
-  const { zoomLevel } = page.value
+  const originalZoom = page.value.zoomLevel
   try {
     page.value.zoomLevel = 100
     const node = document.querySelector(
       `${container} .umo-page-content`,
     ) as HTMLElement
-    if (format === 'blob') {
-      return await toBlob(node)
-    }
-    if (format === 'jpeg') {
-      return await toJpeg(node)
-    }
-    if (format === 'png') {
-      return await toPng(node)
-    }
+
+    const result =
+      format === 'blob'
+        ? await toBlob(node)
+        : format === 'jpeg'
+          ? await toJpeg(node)
+          : await toPng(node)
+
+    return result
   } catch {
     throw new Error(t('export.image.error.message'))
   } finally {
-    page.value.zoomLevel = zoomLevel
+    page.value.zoomLevel = originalZoom
   }
 }
 
@@ -700,6 +728,7 @@ const saveContent = async (showMessage = true) => {
 
     const time = useTimestamp({ offset: 0 })
     savedAt.value = time.value
+    localStorage.setItem('document:savedAt', time.value.toString())
   } catch (e) {
     useMessage('error', {
       content: t('save.error'),

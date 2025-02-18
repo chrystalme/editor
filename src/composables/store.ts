@@ -94,7 +94,7 @@ export const useStore = createGlobalState(() => {
         margin: defaultMargin,
         background: defaultBackground,
         orientation: defaultOrientation,
-        showBreakMarks,
+        showBreakMarks: false,
         watermark,
         showLineNumber: false,
         showToc: false,

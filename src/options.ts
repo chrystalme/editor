@@ -437,8 +437,8 @@ const defaultOptions: UmoEditorOptions = {
         value: { en_US: 'Expansion', zh_CN: '扩写', ru_RU: 'Расширение' },
       },
       {
-        label: { en_US: 'Polish', zh_CN: '润色', ru_RU: 'Полировать' },
-        value: { en_US: 'Polish', zh_CN: '润色', ru_RU: 'Полировать' },
+        label: { en_US: 'Refine', zh_CN: '润色', ru_RU: 'Полировать' },
+        value: { en_US: 'Refine', zh_CN: '润色', ru_RU: 'Полировать' },
       },
       {
         label: { en_US: 'Proofread', zh_CN: '校阅', ru_RU: 'Корректура' },
@@ -475,7 +475,9 @@ const defaultOptions: UmoEditorOptions = {
     ],
   },
   user: {},
-  extensions: [],
+  extensions: [
+    
+  ],
   translations: {
     en_US: {},
     zh_CN: {},

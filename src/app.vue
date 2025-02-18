@@ -6,7 +6,6 @@
 
 <script setup lang="ts">
 import { shortId } from '@/utils/short-id'
-
 // import { UmoEditor } from '../dist/umo-editor'
 
 const editorRef = $ref(null)
@@ -56,12 +55,12 @@ const options = $ref({
     avatarUrl: 'https://tdesign.gtimg.com/site/avatar.jpg',
   },
   async onSave(content: string, page: number, document: { content: string }) {
-    localStorage.setItem('document:html', document.content)
+    // localStorage.setItem('document:html', document.content)
     return new Promise((resolve, reject) => {
       setTimeout(() => {
         const success = true
         if (success) {
-          console.log('onSave', { content, page, document })
+          // console.log('onSave', { content, page, document })
           resolve('操作成功')
         } else {
           reject(new Error('操作失败'))
@@ -86,8 +85,93 @@ const options = $ref({
   onFileDelete(id: string, url: string) {
     console.log(id, url)
   },
-  async onAssistant() {
-    return await Promise.resolve('<p>AI助手测试</p>')
+  async onAssistant(payload: { command: string; input: string }) {
+    const { command, input } = payload
+
+    const messages = [
+      {
+        role: 'user',
+        content: `Perform the following operation: 【${command}】.\n${input}`,
+      },
+    ]
+    // const messages = [
+    //   {
+    //     role: 'system',
+    //     content: `You are a document assistant. Based on the user's input text or HTML content, and the corresponding operation command, generate the required document content. Requirements are as follows:
+    //       1. If the command does not require translation, respond in ${langs[(localStorage.getItem('umo-editor:default:locale') as 'en-US' | 'zh-CN') ?? 'en-US']};
+    //       2. Return in ${output === 'rich-text' ? 'rich text (HTML)' : 'plain text (stripping out HTML tags)'} format;
+    //       3. If you do not understand the user's command, prepend "[ERROR]: " to the returned content;
+    //       4. Do not return any other extraneous content beyond this.`,
+    //   },
+    //   {
+    //     role: 'user',
+    //     content: `Perform the following operation: 【${command}】.\n${input}`,
+    //   },
+    // ]
+    try {
+      const response = await fetch(
+        'https://qumis-copilot-api-git-rapid-qumis.vercel.app/api/copilot',
+        {
+          method: 'POST',
+          headers: {
+            accept: '*/*',
+            'accept-language': 'en-US,en;q=0.9',
+            'content-type': 'application/json',
+            origin: 'http://localhost:5173',
+            referer: 'http://localhost:5173/',
+            'sec-ch-ua':
+              '"Not A(Brand";v="99", "Google Chrome";v="121", "Chromium";v="121"',
+            'sec-ch-ua-mobile': '?0',
+            'sec-ch-ua-platform': '"macOS"',
+          },
+          body: JSON.stringify({
+            messages,
+            stream: true,
+            temperature: 0.5,
+          }),
+        },
+      )
+      const reader = response.body?.getReader()
+      const decoder = new TextDecoder()
+      return new ReadableStream({
+        async start(controller) {
+          // eslint-disable-next-line no-constant-condition
+          while (true) {
+            const result = await reader?.read()
+            if (!result?.value) {
+              controller.close()
+              break
+            }
+            const { done, value } = result
+            if (done) {
+              controller.close()
+              break
+            }
+            const text = decoder.decode(value, { stream: true })
+
+            // Parse and clean the data
+            const lines = text
+              .split('\n')
+              .filter((line) => line.trim().startsWith('data: '))
+            for (const line of lines) {
+              try {
+                const jsonData = JSON.parse(line.replace('data: ', ''))
+                const content = jsonData.choices?.[0]?.delta?.content ?? ''
+                if (content?.trim()) {
+                  controller.enqueue(content)
+                }
+              } catch (e) {
+                // Ignore parsing errors for [DONE] message
+                continue
+              }
+            }
+          }
+        },
+      })
+    } catch (error) {
+      console.error('Assistant error:', error)
+      throw new Error(`Assistant failed: ${(error as Error).message}`)
+    }
   },
   async onCustomImportWordMethod() {
     return await Promise.resolve({
