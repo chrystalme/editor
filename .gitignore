@@ -47,7 +47,7 @@ pnpm-lock.yaml
 Thumbs.db
 
 # Tiptap Pro Auth Token
-.npmrc
+# .npmrc
 
 # .vscode settings
 .vscode/
