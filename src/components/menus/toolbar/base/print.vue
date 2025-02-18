@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-const { editor, printing } = useStore()
+  const { editor, printing } = useStore()
 </script>
 
 <style lang="less" scoped></style>

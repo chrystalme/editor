@@ -212,4 +212,5 @@ export interface UmoEditorOptions {
   onFileDelete?: CallableFunction
   onAssistant?: AsyncFunction
   onCustomImportWordMethod?: AsyncFunction
+  onGenerateProposal?: AsyncFunction
 }

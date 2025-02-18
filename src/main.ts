@@ -2,9 +2,10 @@ import { loader } from '@guolao/vue-monaco-editor'
 
 import type { UmoEditorOptions } from '@/types'
 
-import App from './app.vue'
+// import App from './app.vue'
 import { useUmoEditor } from './components'
-const app = createApp(App)
+import ProposalEditor from './components/toolbar/custom/proposal.vue'
+const app = createApp(ProposalEditor)
 
 const options = {}
 

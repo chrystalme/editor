@@ -1,12 +1,25 @@
 <template>
   <div class="box">
-    <umo-editor ref="editorRef" v-bind="options" />
+    <umo-editor ref="editorRef" v-bind="options">
+      <template #toolbar_export="props">
+        <menus-button
+          text="Generate Proposal"
+          ico="file-line"
+          huge
+          :props="props"
+          @menu-click="generateProposal"
+        />
+      </template>
+    </umo-editor>
   </div>
 </template>
 
 <script setup lang="ts">
 import { shortId } from '@/utils/short-id'
 // import { UmoEditor } from '../dist/umo-editor'
+const generateProposal = () => {
+  console.log('Proposal generation started')
+}
 
 const editorRef = $ref(null)
 const templates = [
@@ -109,65 +122,66 @@ const options = $ref({
     //   },
     // ]
     try {
-      const response = await fetch(
-        'https://qumis-copilot-api-git-rapid-qumis.vercel.app/api/copilot',
-        {
-          method: 'POST',
-          headers: {
-            accept: '*/*',
-            'accept-language': 'en-US,en;q=0.9',
-            'content-type': 'application/json',
-            origin: 'http://localhost:5173',
-            referer: 'http://localhost:5173/',
-            'sec-ch-ua':
-              '"Not A(Brand";v="99", "Google Chrome";v="121", "Chromium";v="121"',
-            'sec-ch-ua-mobile': '?0',
-            'sec-ch-ua-platform': '"macOS"',
-          },
-          body: JSON.stringify({
-            messages,
-            stream: true,
-            temperature: 0.5,
-          }),
-        },
-      )
-      const reader = response.body?.getReader()
-      const decoder = new TextDecoder()
-      return new ReadableStream({
-        async start(controller) {
-          // eslint-disable-next-line no-constant-condition
-          while (true) {
-            const result = await reader?.read()
-            if (!result?.value) {
-              controller.close()
-              break
-            }
-            const { done, value } = result
-            if (done) {
-              controller.close()
-              break
-            }
-            const text = decoder.decode(value, { stream: true })
+      await new Promise((resolve) => setTimeout(resolve, 3000)) // Delete this line after testing
+      //   const response = await fetch(
+      //     'https://qumis-copilot-api-git-rapid-qumis.vercel.app/api/copilot',
+      //     {
+      //       method: 'POST',
+      //       headers: {
+      //         accept: '*/*',
+      //         'accept-language': 'en-US,en;q=0.9',
+      //         'content-type': 'application/json',
+      //         origin: 'http://localhost:5173',
+      //         referer: 'http://localhost:5173/',
+      //         'sec-ch-ua':
+      //           '"Not A(Brand";v="99", "Google Chrome";v="121", "Chromium";v="121"',
+      //         'sec-ch-ua-mobile': '?0',
+      //         'sec-ch-ua-platform': '"macOS"',
+      //       },
+      //       body: JSON.stringify({
+      //         messages,
+      //         stream: true,
+      //         temperature: 0.5,
+      //       }),
+      //     },
+      //   )
+      //   const reader = response.body?.getReader()
+      //   const decoder = new TextDecoder()
+      //   return new ReadableStream({
+      //     async start(controller) {
+      //       // eslint-disable-next-line no-constant-condition
+      //       while (true) {
+      //         const result = await reader?.read()
+      //         if (!result?.value) {
+      //           controller.close()
+      //           break
+      //         }
+      //         const { done, value } = result
+      //         if (done) {
+      //           controller.close()
+      //           break
+      //         }
+      //         const text = decoder.decode(value, { stream: true })
 
-            // Parse and clean the data
-            const lines = text
-              .split('\n')
-              .filter((line) => line.trim().startsWith('data: '))
-            for (const line of lines) {
-              try {
-                const jsonData = JSON.parse(line.replace('data: ', ''))
-                const content = jsonData.choices?.[0]?.delta?.content ?? ''
-                if (content?.trim()) {
-                  controller.enqueue(content)
-                }
-              } catch (e) {
-                // Ignore parsing errors for [DONE] message
-                continue
-              }
-            }
-          }
-        },
-      })
+      //         // Parse and clean the data
+      //         const lines = text
+      //           .split('\n')
+      //           .filter((line) => line.trim().startsWith('data: '))
+      //         for (const line of lines) {
+      //           try {
+      //             const jsonData = JSON.parse(line.replace('data: ', ''))
+      //             const content = jsonData.choices?.[0]?.delta?.content ?? ''
+      //             if (content?.trim()) {
+      //               controller.enqueue(content)
+      //             }
+      //           } catch (e) {
+      //             // Ignore parsing errors for [DONE] message
+      //             continue
+      //           }
+      //         }
+      //       }
+      //     },
+      //   })
     } catch (error) {
       console.error('Assistant error:', error)
       throw new Error(`Assistant failed: ${(error as Error).message}`)
