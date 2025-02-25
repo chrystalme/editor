@@ -101,27 +101,28 @@ const options = $ref({
   },
   async onAssistant(payload: { command: string; input: string }) {
     const { command, input } = payload
-
-    const messages = [
-      {
-        role: 'user',
-        content: `Perform the following operation: 【${command}】.\n${input}`,
-      },
-    ]
+    const output = 'rich-text'
+    const langs = ['en-US', 'zh-CN']
     // const messages = [
-    //   {
-    //     role: 'system',
-    //     content: `You are a document assistant. Based on the user's input text or HTML content, and the corresponding operation command, generate the required document content. Requirements are as follows:
-    //       1. If the command does not require translation, respond in ${langs[(localStorage.getItem('umo-editor:default:locale') as 'en-US' | 'zh-CN') ?? 'en-US']};
-    //       2. Return in ${output === 'rich-text' ? 'rich text (HTML)' : 'plain text (stripping out HTML tags)'} format;
-    //       3. If you do not understand the user's command, prepend "[ERROR]: " to the returned content;
-    //       4. Do not return any other extraneous content beyond this.`,
-    //   },
     //   {
     //     role: 'user',
     //     content: `Perform the following operation: 【${command}】.\n${input}`,
     //   },
     // ]
+    const messages = [
+      {
+        role: 'system',
+        content: `You are a document assistant. Based on the user's input text or HTML content, and the corresponding operation command, generate the required document content. Requirements are as follows:
+          1. If the command does not require translation, respond in ${langs[0]};
+          2. Return in ${output === 'rich-text' ? 'rich text (HTML)' : 'plain text (stripping out HTML tags)'} format;
+          3. If you do not understand the user's command, prepend "[ERROR]: " to the returned content;
+          4. Do not return any other extraneous content beyond this.`,
+      },
+      {
+        role: 'user',
+        content: `Perform the following operation: 【${command}】.\n${input}`,
+      },
+    ]
     try {
       // await new Promise((resolve) => setTimeout(resolve, 3000)) // Delete this line after testing
         const response = await fetch(

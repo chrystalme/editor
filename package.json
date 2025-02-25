@@ -33,20 +33,25 @@
     "email": "support@umodoc.com"
   },
   "files": [
-    "dist"
+    "dist",
+    "dist/types"
   ],
   "exports": {
     ".": {
+      "types": "./dist/types/index.d.ts",
       "import": "./dist/umo-editor.es.js",
       "require": "./dist/umo-editor.umd.js"
     },
-    "./dist/style.css": "./dist/style.css"
+    "./dist/style.css": "./dist/style.css",
+    "./types": {
+      "types": "./dist/types/index.d.ts"
+    }
   },
-  "main": "./dist/umo-editor.umd.js",
-  "module": "./dist/umo-editor.es.js",
-  "types": "./dist/index.d.ts",
+  "main": "dist/umo-editor.umd.js",
+  "module": "dist/umo-editor.es.js",
+  "types": "dist/types/index.d.ts",
   "scripts": {
-    "build": "vite build", 
+    "build": "vite build",
     "dev": "vite --port 9000 --open --force",
     "format": "prettier --write .",
     "check:code": "eslint --cache src",
@@ -59,7 +64,6 @@
     "test:watch": "npm run test --watch --coverage",
     "prepare": "husky",
     "prepublishOnly": "npm run build"
-    
   },
   "dependencies": {
     "@eslint/object-schema": "^2.1.4",
@@ -173,12 +177,19 @@
     "unplugin-vue-components": "^0.27.4",
     "unplugin-vue-macros": "^2.11.11",
     "vite": "^4.5.3",
+    "vite-plugin-dts": "^4.5.0",
     "vite-plugin-inspect": "^0.8.7",
     "vite-plugin-svg-icons": "^2.0.1",
     "vite-tsconfig-paths": "^5.0.1",
     "vitest": "^2.0.5",
     "vue": "^3.0.11",
     "vue-tsc": "^2.1.6"
+  },
+  "peerDependencies": {
+    "vue": "^3.x.x",
+    "@tiptap/core": "^2.x.x",
+    "@vue-monaco/editor": "^x.x.x",
+    "monaco-editor": "^x.x.x"
   },
   "engines": {
     "node": ">=18.0.0"
