@@ -37,7 +37,57 @@ const templates = [
   {
     title: 'Proposal Document',
     description: 'Template for proposal documents',
-    content: '<h1>Proposal Document</h1>',
+    content: `
+  <!-- Cover Page -->
+  <section class="cover-page">
+    <div class="cover-content">
+      <h1>Marine Insurance Proposal</h1>
+      <p>Your Trusted Partner in Marine Safety</p>
+      <p><em>Powered by [Your Marine Agency Name]</em></p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="main-content">
+    <h2>Proposal Details</h2>
+    
+    <div class="section">
+      <h3>About Our Insurance</h3>
+      <p>
+        We offer comprehensive marine insurance coverage to protect your assets at sea.
+        Our policies are designed to provide maximum security and peace of mind for
+        shipping companies, private vessel owners, and marine operators.
+      </p>
+    </div>
+    
+    <div class="section">
+      <h3>Coverage Highlights</h3>
+      <ul>
+        <li>Comprehensive hull and machinery coverage</li>
+        <li>Protection against natural disasters</li>
+        <li>Liability and third-party coverage</li>
+        <li>Crew and personal accident coverage</li>
+      </ul>
+    </div>
+    
+    <div class="section">
+      <h3>Contact Us</h3>
+      <p>
+        If you have any questions or need more information, please contact us at
+        <a href="mailto:info@marineinsurance.com">info@marineinsurance.com</a>.
+      </p>
+      <p>
+        We look forward to serving your marine insurance needs with a commitment to
+        quality and reliability.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 [Your Marine Agency Name]. All Rights Reserved.</p>
+  </footer>
+`,
   },
 ]
 
@@ -55,12 +105,16 @@ const options = $ref({
   cdnUrl: 'https://cdn.umodoc.com',
   shareUrl: 'https://umodoc.com',
   file: {
-    // allowedMimeTypes: [
-    //   'application/pdf',
-    //   'image/svg+xml',
-    //   'video/mp4',
-    //   'audio/*',
-    // ],
+    allowedMimeTypes: [
+      'application/pdf',
+      'image/svg+xml',
+      'image/png',
+      'image/jpeg',
+      'image/gif',
+      'image/webp',
+      'video/mp4',
+      'audio/*',
+    ],
   },
   height: '100vh',
   user: {
@@ -125,65 +179,65 @@ const options = $ref({
     ]
     try {
       // await new Promise((resolve) => setTimeout(resolve, 3000)) // Delete this line after testing
-        const response = await fetch(
-          'https://qumis-copilot-api-git-rapid-qumis.vercel.app/api/copilot',
-          {
-            method: 'POST',
-            headers: {
-              accept: '*/*',
-              'accept-language': 'en-US,en;q=0.9',
-              'content-type': 'application/json',
-              origin: 'http://localhost:5173',
-              referer: 'http://localhost:5173/',
-              'sec-ch-ua':
-                '"Not A(Brand";v="99", "Google Chrome";v="121", "Chromium";v="121"',
-              'sec-ch-ua-mobile': '?0',
-              'sec-ch-ua-platform': '"macOS"',
-            },
-            body: JSON.stringify({
-              messages,
-              stream: true,
-              temperature: 0.5,
-            }),
+      const response = await fetch(
+        'https://qumis-copilot-api-git-rapid-qumis.vercel.app/api/copilot',
+        {
+          method: 'POST',
+          headers: {
+            accept: '*/*',
+            'accept-language': 'en-US,en;q=0.9',
+            'content-type': 'application/json',
+            origin: 'http://localhost:5173',
+            referer: 'http://localhost:5173/',
+            'sec-ch-ua':
+              '"Not A(Brand";v="99", "Google Chrome";v="121", "Chromium";v="121"',
+            'sec-ch-ua-mobile': '?0',
+            'sec-ch-ua-platform': '"macOS"',
           },
-        )
-        const reader = response.body?.getReader()
-        const decoder = new TextDecoder()
-        return new ReadableStream({
-          async start(controller) {
-            // eslint-disable-next-line no-constant-condition
-            while (true) {
-              const result = await reader?.read()
-              if (!result?.value) {
-                controller.close()
-                break
-              }
-              const { done, value } = result
-              if (done) {
-                controller.close()
-                break
-              }
-              const text = decoder.decode(value, { stream: true })
+          body: JSON.stringify({
+            messages,
+            stream: true,
+            temperature: 0.5,
+          }),
+        },
+      )
+      const reader = response.body?.getReader()
+      const decoder = new TextDecoder()
+      return new ReadableStream({
+        async start(controller) {
+          // eslint-disable-next-line no-constant-condition
+          while (true) {
+            const result = await reader?.read()
+            if (!result?.value) {
+              controller.close()
+              break
+            }
+            const { done, value } = result
+            if (done) {
+              controller.close()
+              break
+            }
+            const text = decoder.decode(value, { stream: true })
 
-              // Parse and clean the data
-              const lines = text
-                .split('\n')
-                .filter((line) => line.trim().startsWith('data: '))
-              for (const line of lines) {
-                try {
-                  const jsonData = JSON.parse(line.replace('data: ', ''))
-                  const content = jsonData.choices?.[0]?.delta?.content ?? ''
-                  if (content?.trim()) {
-                    controller.enqueue(content)
-                  }
-                } catch (e) {
-                  // Ignore parsing errors for [DONE] message
-                  continue
+            // Parse and clean the data
+            const lines = text
+              .split('\n')
+              .filter((line) => line.trim().startsWith('data: '))
+            for (const line of lines) {
+              try {
+                const jsonData = JSON.parse(line.replace('data: ', ''))
+                const content = jsonData.choices?.[0]?.delta?.content ?? ''
+                if (content?.trim()) {
+                  controller.enqueue(content)
                 }
+              } catch (e) {
+                // Ignore parsing errors for [DONE] message
+                continue
               }
             }
-          },
-        })
+          }
+        },
+      })
     } catch (error) {
       console.error('Assistant error:', error)
       throw new Error(`Assistant failed: ${(error as Error).message}`)

@@ -6,7 +6,7 @@
     "module": "ESNext",
     "strict": true,
     "allowJs": true,
-    "noEmit": true,
+    "noEmit": false,
     "jsx": "preserve",
     "moduleResolution": "bundler",
     "experimentalDecorators": true,
@@ -33,7 +33,11 @@
       "@/*": ["./src/*"],
       "@/types": ["./types"]
     },
-    "lib": ["ESNext", "DOM", "DOM.Iterable", "ScriptHost"]
+    "lib": ["ESNext", "DOM", "DOM.Iterable", "ScriptHost"],
+    "declaration": true,
+    "declarationDir": "./dist/types",
+    "emitDeclarationOnly": true,
+    "outDir": "./dist"
   },
   "vueCompilerOptions": {
     "plugins": ["unplugin-vue-macros/volar"]
@@ -43,11 +47,13 @@
     "*.ts",
     "*.d.ts",
     "types/**/*.d.ts",
+    "src/**/*",
     "src/**/*.ts",
     "src/**/*.vue",
     "src/**/*.spec.ts",
     "src/**/*.spec.tsx",
-    "src/**/*.d.ts"
+    "types/**/*.d.ts",
+    "types/index.d.ts"
   ],
   "exclude": ["node_modules", "dist"]
 }
