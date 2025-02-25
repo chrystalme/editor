@@ -475,9 +475,7 @@ const defaultOptions: UmoEditorOptions = {
     ],
   },
   user: {},
-  extensions: [
-    
-  ],
+  extensions: [],
   translations: {
     en_US: {},
     zh_CN: {},
@@ -512,6 +510,17 @@ const defaultOptions: UmoEditorOptions = {
       reject(
         new Error(
           'Key "onCustomImportWordMethod": Please set the onAssistant method',
+        ),
+      )
+    })
+  },
+  //Add a new method for generating proposals
+  onGenerateProposal: async () => {
+    console.log('Default proposal generation...')
+    return await new Promise((_, reject) => {
+      reject(
+        new Error(
+          'Key "onGenerateProposal": Please set the onGenerateProposal method',
         ),
       )
     })
@@ -1187,6 +1196,15 @@ const objectSchema = new ObjectSchema({
         throw new Error(
           'Key "onCustomImportWordMethod" must be a async function.',
         )
+      }
+    },
+    required: false,
+  },
+  onGenerateProposal: {
+    merge: 'replace',
+    validate(value: AsyncFunction) {
+      if (!isAsyncFunction(value) && !isFunction(value)) {
+        throw new Error('Key "onGenerateProposal" must be a function or async function.')
       }
     },
     required: false,
