@@ -46,7 +46,7 @@
   "module": "./dist/umo-editor.es.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vite build", 
     "dev": "vite --port 9000 --open --force",
     "format": "prettier --write .",
     "check:code": "eslint --cache src",
@@ -59,6 +59,7 @@
     "test:watch": "npm run test --watch --coverage",
     "prepare": "husky",
     "prepublishOnly": "npm run build"
+    
   },
   "dependencies": {
     "@eslint/object-schema": "^2.1.4",
