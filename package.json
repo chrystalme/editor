@@ -62,7 +62,8 @@
     "test": "NODE_NO_WARNINGS=1 vitest",
     "test:coverage": "npm run test --coverage",
     "test:watch": "npm run test --watch --coverage",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@eslint/object-schema": "^2.1.4",

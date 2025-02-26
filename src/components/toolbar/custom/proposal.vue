@@ -1,12 +1,12 @@
 <template>
   <umo-editor v-bind="editorOptions">
-    <template #toolbar_base="slotProps">
+    <template #toolbar_export="props">
       <umo-menu-button
         text="Generate Proposal"
         ico="file-line"
         huge
-        :props="slotProps"
-        @menu-click="handleGenerateProposal"
+        :props="props"
+        @menu-click="handleGenerateProposal(props)"
       />
     </template>
   </umo-editor>
@@ -14,31 +14,28 @@
 
 <script setup lang="ts">
 import { UmoEditor, UmoMenuButton } from '@/components'
-import { useStore } from '@/composables/store'
 import type { UmoEditorOptions } from '@/types'
 
-// Pull store to merge editor options
-const { options: storeOptions } = useStore()
+const props = defineProps<{
+  onGenerateProposal?: (props: UmoEditorOptions) => Promise<void>
+}>()
 
+// Default implementation
+const defaultGenerateProposal = (props: any) => {
+  console.log('Generating proposal...', props)
+}
 
-// Actual method used by the menu-click
-async function handleGenerateProposal() {
+const handleGenerateProposal = async (props: any) => {
   try {
-    // Access directly from the editor options
-    if (editorOptions.value.onGenerateProposal) {
-      await editorOptions.value.onGenerateProposal(editorOptions.value)
-    } else {
-      // Fallback if not defined (can use defaultOptions implementation)
-      console.log('Default: Generating proposal...', editorOptions.value)
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-    }
+    await (props.onGenerateProposal || defaultGenerateProposal)(props)
   } catch (error) {
     console.error('Error generating proposal:', error)
   }
 }
 
-// Use store options directly
-const editorOptions = computed<UmoEditorOptions>(() => ({
-  ...storeOptions.value,
+// Combine props with default options
+const editorOptions = computed(() => ({
+  ...props,
+  onGenerateProposal: props.onGenerateProposal ?? defaultGenerateProposal,
 }))
 </script>
