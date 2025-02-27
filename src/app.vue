@@ -32,10 +32,9 @@ const options = $ref({
   },
   document: {
     content: localStorage.getItem('document:html') ?? '',
-    editorProps: {
-    },
+    editorProps: {},
     parseOptions: {
-      preserveWhitespace: true,
+      preserveWhitespace: true, // This was "full", changed - May be affection the table style
     },
     // enableComment: false
   },
@@ -96,28 +95,31 @@ const options = $ref({
     const { command, input } = payload
     const output = 'rich-text'
     const langs = ['en-US']
-    const messages = [
-      {
-        role: 'user',
-        content: `Perform the following operation: 【${command}】.\n${input} strip any backticks and html.
-        `,
-      },
-    ]
     // const messages = [
     //   {
-    //     role: 'system',
-    //     content: `You are a document assistant. Based on the user's input text or HTML content, and the corresponding operation command, generate the required document content. Requirements are as follows:
-    //       1. If the command does not require translation, respond in ${langs[0]};
-    //       2. Return in ${output === 'rich-text' ? 'rich text (HTML) without the <html> and <body> tags as well as backticks with html telling me it is html' : 'plain text (stripping out HTML tags)'} format;
-    //       3. If you do not understand the user's command, prepend "[ERROR]: " to the returned content;
-    //       4. Do not return any other extraneous content beyond this.
-    //       5. if ${command === 'Generate Table'}, use the table template ${templates[5].content} exactly as it is, minify output html.`,
-    //   },
-    //   {
     //     role: 'user',
-    //     content: `Perform the following operation: 【${command}】.\n${input}`,
+    //     content: `${
+    //       command === 'Generate Table'
+    //         ? templates[5].content
+    //         : `Perform the following operation: 【${command}】${input} strip any backticks and html`
+    //     }`,
     //   },
     // ]
+    const messages = [
+      {
+        role: 'system',
+        content: `You are a document assistant. Based on the user's input text or HTML content, and the corresponding operation command, generate the required document content. Requirements are as follows:
+          1. If the command does not require translation, respond in ${langs[0]};
+          2. Return in ${output === 'rich-text' ? 'rich text, without the <html> and <body> tags as well as backticks with html telling me it is html' : 'plain text (stripping out HTML tags)'} format;
+          3. If you do not understand the user's command, prepend "[ERROR]: " to the returned content;
+          4. Do not return any other extraneous content beyond this.
+          5. ${command === 'Generate Table' ? `${templates[5].content}, use exact styling as template, minify output html and strip any backticks` : `Perform the following operation: 【${command}】${input} strip any backticks and html`}`,
+      },
+      {
+        role: 'user',
+        content: `Perform the following operation: 【${command}】.\n${input}`,
+      },
+    ]
     try {
       // await new Promise((resolve) => setTimeout(resolve, 3000)) // Delete this line after testing
       const response = await fetch(
