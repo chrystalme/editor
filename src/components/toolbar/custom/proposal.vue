@@ -1,6 +1,6 @@
 <template>
   <umo-editor v-bind="editorOptions">
-    <template #toolbar_export="props">
+    <template #toolbar_base="props">
       <umo-menu-button
         text="Generate Proposal"
         ico="file-line"
@@ -27,7 +27,7 @@ const defaultGenerateProposal = (props: any) => {
 
 const handleGenerateProposal = async (props: any) => {
   try {
-    await (props.onGenerateProposal || defaultGenerateProposal)(props)
+    await (props.onGenerateProposal ?? defaultGenerateProposal)(props)
   } catch (error) {
     console.error('Error generating proposal:', error)
   }

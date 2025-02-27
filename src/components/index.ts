@@ -1,13 +1,12 @@
 import 'virtual:svg-icons-register'
 
 import { useStore } from '@/composables/store'
-import { defaultOptions } from '@/options'
 import type { UmoEditorOptions } from '@/types'
 
 import UmoEditor from './index.vue'
 import UmoMenuButton from './menus/button.vue'
 import UmoDialog from './modal.vue'
-import ProposalEditor from './toolbar/custom/proposal.vue'
+// import ProposalEditor from './toolbar/custom/proposal.vue'
 import UmoTooltip from './tooltip.vue'
 
 const useUmoEditor = {
@@ -21,15 +20,11 @@ const useUmoEditor = {
 }
 
 // Add a direct initialization function for non-Vue usage
-const initUmoEditor = (element: HTMLElement, customOptions: UmoEditorOptions = defaultOptions) => {
-  const mergeOptions = {
-    ...defaultOptions,
-    ...customOptions,
-  }
+const initUmoEditor = (element: HTMLElement, options: UmoEditorOptions) => {
   const { setOptions } = useStore()
-  setOptions(mergeOptions)
+  setOptions(options)
 
-  const app = createApp(ProposalEditor, mergeOptions)
+  const app = createApp(UmoEditor, options)
   app.mount(element)
 
   return {
@@ -37,7 +32,12 @@ const initUmoEditor = (element: HTMLElement, customOptions: UmoEditorOptions = d
       app.unmount()
     },
 
-    onGenerateProposal: mergeOptions.onGenerateProposal,
+    onGenerateProposal: async (props: any) => {
+      const instance = app._instance
+      if (instance) {
+        await instance.exposed?.handleGenerateProposal(props)
+      }
+    },
   }
 }
 

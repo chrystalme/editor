@@ -49,11 +49,16 @@ const buildConfig = {
   minify: 'esbuild' as const,
   cssMinify: true,
   rollupOptions: {
-    external: ['vue', '@vue-monaco/editor', 'monaco-editor', '@tiptap/core'],
+    external: [
+      'vue',
+      '@guolao/vue-monaco-editor',
+      'monaco-editor',
+      '@tiptap/core',
+    ],
     output: {
       globals: {
         vue: 'Vue',
-        '@vue-monaco/editor': 'VueMonaco',
+        '@guolao/vue-monaco-editor': 'VueMonaco',
         'monaco-editor': 'monaco',
         '@tiptap/core': 'Tiptap',
       },

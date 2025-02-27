@@ -445,6 +445,18 @@ const defaultOptions: UmoEditorOptions = {
         value: { en_US: 'Proofread', zh_CN: '校阅', ru_RU: 'Корректура' },
       },
       {
+        label: {
+          en_US: 'Generate Table',
+          zh_CN: '生成表格',
+          ru_RU: 'Сгенерировать таблицу',
+        },
+        value: {
+          en_US: 'Generate Table',
+          zh_CN: '生成表格',
+          ru_RU: 'Сгенерировать таблицу',
+        },
+      },
+      {
         label: { en_US: 'Translate', zh_CN: '翻译', ru_RU: 'Перевести' },
         value: {
           en_US: 'Translate to chinese',
@@ -1204,7 +1216,9 @@ const objectSchema = new ObjectSchema({
     merge: 'replace',
     validate(value: AsyncFunction) {
       if (!isAsyncFunction(value) && !isFunction(value)) {
-        throw new Error('Key "onGenerateProposal" must be a function or async function.')
+        throw new Error(
+          'Key "onGenerateProposal" must be a function or async function.',
+        )
       }
     },
     required: false,

@@ -51,7 +51,7 @@
   "module": "dist/umo-editor.es.js",
   "types": "dist/types/index.d.ts",
   "scripts": {
-    "build": "vite build",
+    "build": "vue-tsc --noEmit &&vite build",
     "dev": "vite --port 9000 --open --force",
     "format": "prettier --write .",
     "check:code": "eslint --cache src",
@@ -188,7 +188,7 @@
   "peerDependencies": {
     "vue": "^3.x.x",
     "@tiptap/core": "^2.x.x",
-    "@vue-monaco/editor": "^x.x.x",
+    "@guolao/vue-monaco-editor": "^x.x.x",
     "monaco-editor": "^x.x.x"
   },
   "engines": {

@@ -358,6 +358,7 @@ const deleteResult = () => {
     color: var(--umo-text-color-light);
     margin-bottom: 10px;
   }
+
   .result {
     font-size: 12px;
     margin-bottom: 18px;
