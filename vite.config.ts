@@ -7,7 +7,6 @@ import { TDesignResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
 import VueMacros from 'unplugin-vue-macros/vite'
 import { defineConfig } from 'vite'
-import dts from 'vite-plugin-dts'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import tsConfigPaths from 'vite-tsconfig-paths'
 
@@ -49,18 +48,12 @@ const buildConfig = {
   minify: 'esbuild' as const,
   cssMinify: true,
   rollupOptions: {
-    external: [
-      'vue',
-      '@guolao/vue-monaco-editor',
-      'monaco-editor',
-      '@tiptap/core',
-    ],
+    external: ['vue', '@vue-monaco/editor', 'monaco-editor'],
     output: {
       globals: {
         vue: 'Vue',
-        '@guolao/vue-monaco-editor': 'VueMonaco',
+        '@vue-monaco/editor': 'VueMonaco',
         'monaco-editor': 'monaco',
-        '@tiptap/core': 'Tiptap',
       },
     },
     onwarn(warning: RollupWarning, warn: (warning: RollupWarning) => void) {
@@ -93,11 +86,6 @@ export default defineConfig({
     // }),
     tsConfigPaths(),
     ReactivityTransform(),
-    dts({
-      include: ['types'],
-      outDir: 'dist/',
-      copyDtsFiles: true,
-    }),
     ...Object.values(vuePlugins),
   ],
   css: cssConfig,
@@ -111,3 +99,4 @@ export default defineConfig({
     include: ['@guolao/vue-monaco-editor', 'monaco-editor'],
   },
 })
+

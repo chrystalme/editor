@@ -36,7 +36,6 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable", "ScriptHost"],
     "declaration": true,
     "declarationDir": "./dist/types",
-    "emitDeclarationOnly": true,
     "outDir": "./dist"
   },
   "vueCompilerOptions": {
