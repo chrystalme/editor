@@ -26,7 +26,7 @@ const editorRef = $ref(null)
 
 const options = $ref({
   toolbar: {
-    // defaultMode: 'classic',
+    defaultMode: 'ribbon',
     // menus: ['base'],
     enableSourceEditor: true,
   },
